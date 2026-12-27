@@ -1,0 +1,635 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-base: #f4f7ee;
+    --surface-card: rgba(255, 255, 255, 0.94);
+    --surface-soft: #eef3e4;
+    --border-subtle: rgba(196, 214, 168, 0.55);
+    --brand-primary: #4b8326;
+    --brand-dark: #38661a;
+    --brand-soft: #ebf3dc;
+    --text-primary: #1f2e17;
+    --text-secondary: #68775e;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-base);
+    background-image:
+      radial-gradient(at 0% 0%, rgba(217, 236, 184, 0.65) 0px, transparent 52%),
+      radial-gradient(at 100% 10%, rgba(244, 241, 222, 0.75) 0px, transparent 48%),
+      radial-gradient(at 50% 100%, rgba(212, 232, 182, 0.45) 0px, transparent 58%);
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+  }
+}
+
+/* Container utama mobile-first */
+.app-shell {
+  width: 100%;
+  max-width: 28rem; /* max-w-md */
+  min-height: 100dvh;
+  margin-left: auto;
+  margin-right: auto;
+  padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Kartu putih bersih bernuansa organik seperti referensi */
+.glass-card {
+  background: var(--surface-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 24px -10px rgba(56, 102, 26, 0.1), 0 2px 6px -2px rgba(31, 46, 23, 0.04);
+  border-radius: 1.5rem;
+}
+
+/* Kartu utama / hero dengan gradasi hijau zaitun lembut */
+.hero-gradient {
+  background: linear-gradient(135deg, #3f721e 0%, #4e8827 52%, #689f38 100%);
+  box-shadow: 0 14px 28px -12px rgba(63, 114, 30, 0.45);
+}
+
+/* Floating Bottom Navigation Pill */
+.floating-nav {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(196, 214, 168, 0.65);
+  box-shadow: 0 12px 28px -8px rgba(31, 46, 23, 0.14);
+}
+
+/* Permukaan pill/stepper lembut */
+.soft-pill {
+  background-color: #eef3e4;
+  border: 1px solid rgba(196, 214, 168, 0.5);
+}
+
+/* Angka sejajar untuk skor, persentase, & streak */
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.18s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shake {
+  animation: shake 0.32s ease-in-out;
+}
+
+/* =========================================================
+ * KOMPONEN BARU: QUICK-ADD FAB, TASBIH PULSE, SEARCH INPUT
+ * ========================================================= */
+.quick-add-fab {
+  background: linear-gradient(135deg, #4b8326 0%, #6aa63a 55%, #8ec15b 100%);
+  border: 3px solid #f4f7ee;
+  box-shadow:
+    0 10px 22px -6px rgba(56, 102, 26, 0.55),
+    0 3px 8px -2px rgba(31, 46, 23, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+@keyframes tasbihPulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tasbih-pulse {
+  animation: tasbihPulse 0.18s ease-out;
+}
+
+.search-input::-webkit-search-cancel-button,
+.search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* =========================================================
+ * MODE MALAM LEMBUT — SOFT DARK OLIVE
+ * Aktif lewat atribut html[data-theme="dark"].
+ * Aturan di luar @layer ini menang atas utility Tailwind (berlapis).
+ * ========================================================= */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-base: #0f150b;
+  --surface-card: rgba(27, 36, 21, 0.94);
+  --surface-soft: #1c2716;
+  --border-subtle: rgba(74, 96, 56, 0.55);
+  --brand-primary: #8ec15b;
+  --brand-dark: #a3d977;
+  --brand-soft: #26361b;
+  --text-primary: #e9f1df;
+  --text-secondary: #a3b596;
+}
+
+html[data-theme="dark"] body {
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(74, 118, 44, 0.3) 0px, transparent 52%),
+    radial-gradient(at 100% 10%, rgba(122, 106, 56, 0.16) 0px, transparent 48%),
+    radial-gradient(at 50% 100%, rgba(52, 88, 34, 0.26) 0px, transparent 58%);
+}
+
+html[data-theme="dark"] .glass-card {
+  box-shadow:
+    0 10px 26px -12px rgba(0, 0, 0, 0.55),
+    0 2px 6px -2px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .floating-nav {
+  background: rgba(20, 28, 15, 0.94);
+  border-color: rgba(74, 96, 56, 0.6);
+  box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .soft-pill {
+  background-color: #1c2716;
+  border-color: rgba(74, 96, 56, 0.45);
+}
+
+html[data-theme="dark"] .quick-add-fab {
+  border-color: #162010;
+  box-shadow:
+    0 10px 24px -6px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(142, 193, 91, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+html[data-theme="dark"] ::selection {
+  background-color: rgba(142, 193, 91, 0.35);
+  color: #f4f9ec;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  color: var(--text-primary);
+  caret-color: #a3d977;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder,
+html[data-theme="dark"] [class~="placeholder:text-[#8a997f]"]::placeholder {
+  color: #7e9072;
+}
+
+html[data-theme="dark"] select option {
+  background-color: #1b2416;
+  color: #e9f1df;
+}
+
+/* ---------- Teks (token hex terang → terang lembut) ---------- */
+html[data-theme="dark"] [class~="text-[#1f2e17]"] {
+  color: #e9f1df;
+}
+html[data-theme="dark"] [class~="text-[#68775e]"] {
+  color: #a3b596;
+}
+html[data-theme="dark"] [class~="text-[#4c5d43]"] {
+  color: #cbd9bd;
+}
+html[data-theme="dark"] [class~="text-[#5c6d52]"] {
+  color: #b3c4a5;
+}
+html[data-theme="dark"] [class~="text-[#38661a]"] {
+  color: #b4e08a;
+}
+html[data-theme="dark"] [class~="text-[#4b8326]"] {
+  color: #9ccf6a;
+}
+html[data-theme="dark"] [class~="text-[#7b8b70]"],
+html[data-theme="dark"] [class~="text-[#7c8c72]"],
+html[data-theme="dark"] [class~="text-[#93a487]"] {
+  color: #8fa182;
+}
+html[data-theme="dark"] [class~="text-[#8a997f]"] {
+  color: #93a486;
+}
+html[data-theme="dark"] [class~="text-[#93b76f]"] {
+  color: #86b45e;
+}
+html[data-theme="dark"] [class~="text-[#7da756]"] {
+  color: #8fbd66;
+}
+html[data-theme="dark"] [class~="text-[#2f5b15]"] {
+  color: #c0e89a;
+}
+html[data-theme="dark"] [class~="text-[#c5d7aa]"] {
+  color: #5c7249;
+}
+html[data-theme="dark"] [class~="text-[#36472c]"] {
+  color: #d5e3c8;
+}
+html[data-theme="dark"] [class~="text-[#54654a]"] {
+  color: #bfceb1;
+}
+html[data-theme="dark"] [class~="text-[#3b4d31]"] {
+  color: #d2e0c5;
+}
+html[data-theme="dark"] [class~="text-[#2d4022]"] {
+  color: #dcead0;
+}
+html[data-theme="dark"] [class~="text-[#738468]"] {
+  color: #9fb191;
+}
+html[data-theme="dark"] [class~="text-[#9a6a12]"],
+html[data-theme="dark"] [class~="text-[#b47b18]"] {
+  color: #f2c66d;
+}
+
+html[data-theme="dark"] [class~="hover:text-[#1f2e17]"]:hover {
+  color: #f4f9ec;
+}
+html[data-theme="dark"] [class~="hover:text-[#38661a]"]:hover,
+html[data-theme="dark"] [class~="hover:text-[#4b8326]"]:hover {
+  color: #b4e08a;
+}
+
+/* ---------- Permukaan / latar (token hex terang → gelap olive) ---------- */
+html[data-theme="dark"] [class~="bg-[#f8faf5]"],
+html[data-theme="dark"] [class~="bg-[#f7faf2]"] {
+  background-color: #141c0f;
+}
+html[data-theme="dark"] [class~="bg-[#f4f7ee]"] {
+  background-color: #182211;
+}
+html[data-theme="dark"] [class~="bg-[#fafcf7]"] {
+  background-color: #162010;
+}
+html[data-theme="dark"] [class~="bg-[#f3f8ea]"] {
+  background-color: #1f2c17;
+}
+html[data-theme="dark"] [class~="bg-[#f3f9ea]"] {
+  background-color: #1e2c15;
+}
+html[data-theme="dark"] [class~="bg-[#f4faeb]"] {
+  background-color: #1d2b14;
+}
+html[data-theme="dark"] [class~="bg-[#f4faeb]/95"] {
+  background-color: rgba(29, 43, 20, 0.95);
+}
+html[data-theme="dark"] [class~="bg-[#ebf3dc]"] {
+  background-color: #26361b;
+}
+html[data-theme="dark"] [class~="bg-[#ebf3dc]/70"] {
+  background-color: rgba(38, 54, 27, 0.7);
+}
+html[data-theme="dark"] [class~="bg-[#eef3e4]"] {
+  background-color: #202c18;
+}
+html[data-theme="dark"] [class~="bg-[#eaf1de]"] {
+  background-color: #283620;
+}
+html[data-theme="dark"] [class~="bg-[#dcecc3]"] {
+  background-color: #2f4520;
+}
+html[data-theme="dark"] [class~="bg-[#dce7cb]"] {
+  background-color: #3a4d2e;
+}
+html[data-theme="dark"] [class~="bg-[#edf2e3]"] {
+  background-color: #243320;
+}
+
+html[data-theme="dark"] [class~="bg-[#1f2e17]/40"],
+html[data-theme="dark"] [class~="bg-[#1f2e17]/45"],
+html[data-theme="dark"] [class~="bg-[#1f2e17]/50"] {
+  background-color: rgba(5, 9, 4, 0.66);
+}
+
+html[data-theme="dark"] [class~="hover:bg-[#eef3e4]"]:hover {
+  background-color: #24321b;
+}
+html[data-theme="dark"] [class~="hover:bg-[#eef3e4]/80"]:hover {
+  background-color: rgba(36, 50, 27, 0.8);
+}
+html[data-theme="dark"] [class~="hover:bg-[#ebf3dc]"]:hover {
+  background-color: #2b3d1f;
+}
+html[data-theme="dark"] [class~="hover:bg-[#ebf3dc]/70"]:hover {
+  background-color: rgba(43, 61, 31, 0.7);
+}
+html[data-theme="dark"] [class~="hover:bg-[#dcecc3]"]:hover {
+  background-color: #33491f;
+}
+html[data-theme="dark"] [class~="active:bg-[#dcecc3]"]:active {
+  background-color: #385024;
+}
+html[data-theme="dark"] [class~="hover:bg-[#f4f7ee]"]:hover {
+  background-color: #202c19;
+}
+html[data-theme="dark"] [class~="hover:bg-[#f4faeb]"]:hover {
+  background-color: #22311a;
+}
+html[data-theme="dark"] [class~="hover:bg-[#38661a]"]:hover {
+  background-color: #5a9a30;
+}
+
+/* Permukaan putih polos (sheet, search pill, select) → kartu gelap */
+html[data-theme="dark"] [class~="bg-white"] {
+  background-color: #1b2416;
+}
+html[data-theme="dark"] [class~="bg-white/95"] {
+  background-color: rgba(27, 36, 21, 0.95);
+}
+html[data-theme="dark"] [class~="bg-white/80"] {
+  background-color: rgba(27, 36, 21, 0.8);
+}
+html[data-theme="dark"] [class~="focus:bg-white"]:focus {
+  background-color: #182211;
+}
+html[data-theme="dark"] [class~="hover:bg-white"]:hover {
+  background-color: #24321b;
+}
+html[data-theme="dark"] [class~="hover:bg-white/80"]:hover {
+  background-color: rgba(36, 50, 27, 0.8);
+}
+
+/* ---------- Garis batas ---------- */
+html[data-theme="dark"] [class~="border-[#dce7cb]"] {
+  border-color: #2e3d23;
+}
+html[data-theme="dark"] [class~="border-[#e4ecd6]"],
+html[data-theme="dark"] [class~="border-[#e3ecd5]"] {
+  border-color: #26341d;
+}
+html[data-theme="dark"] [class~="border-[#e8efdc]"] {
+  border-color: #24321c;
+}
+html[data-theme="dark"] [class~="border-[#dceac4]"] {
+  border-color: #33482a;
+}
+html[data-theme="dark"] [class~="border-[#c4dfa0]"] {
+  border-color: #3f5c2b;
+}
+html[data-theme="dark"] [class~="border-[#b7d98b]"] {
+  border-color: #4c6e33;
+}
+html[data-theme="dark"] [class~="border-[#c5d7aa]"] {
+  border-color: #3a4f2e;
+}
+html[data-theme="dark"] [class~="border-[#4b8326]/50"] {
+  border-color: rgba(142, 193, 91, 0.45);
+}
+html[data-theme="dark"] [class~="border-[#4b8326]/60"] {
+  border-color: rgba(142, 193, 91, 0.55);
+}
+html[data-theme="dark"] [class~="border-[#4b8326]/40"] {
+  border-color: rgba(142, 193, 91, 0.4);
+}
+
+html[data-theme="dark"] [class~="hover:border-[#4b8326]/50"]:hover {
+  border-color: rgba(142, 193, 91, 0.6);
+}
+html[data-theme="dark"] [class~="hover:border-[#4b8326]/60"]:hover {
+  border-color: rgba(142, 193, 91, 0.7);
+}
+html[data-theme="dark"] [class~="hover:border-[#4b8326]/40"]:hover {
+  border-color: rgba(142, 193, 91, 0.55);
+}
+html[data-theme="dark"] [class~="hover:border-[#4b8326]"]:hover {
+  border-color: #8ec15b;
+}
+html[data-theme="dark"] [class~="hover:border-[#c5d7aa]"]:hover {
+  border-color: #5c7a46;
+}
+html[data-theme="dark"] [class~="focus:border-[#4b8326]"]:focus,
+html[data-theme="dark"] [class~="focus-within:border-[#4b8326]"]:focus-within {
+  border-color: #8ec15b;
+}
+
+/* ---------- Gradien khusus (Tasbih) ---------- */
+html[data-theme="dark"] [class~="from-[#fff7e3]"] {
+  --tw-gradient-from: #2f2a18;
+}
+html[data-theme="dark"] [class~="to-[#f5e7bd]"] {
+  --tw-gradient-to: #3a3118;
+}
+html[data-theme="dark"] [class~="from-[#f3f9ea]"] {
+  --tw-gradient-from: #1c2a14;
+}
+html[data-theme="dark"] [class~="to-[#e7f1d7]"] {
+  --tw-gradient-to: #24361a;
+}
+
+/* ---------- Ring fokus heatmap ---------- */
+html[data-theme="dark"] [class~="ring-[#1f2e17]"] {
+  --tw-ring-color: #cfe3b8;
+}
+
+/* ---------- SVG ring progress (atribut stroke hardcoded) ---------- */
+html[data-theme="dark"] svg circle[stroke="#eef3e4"],
+html[data-theme="dark"] svg circle[stroke="#eaf1de"],
+html[data-theme="dark"] svg circle[stroke="#e7f0d8"] {
+  stroke: #2a3a22;
+}
+html[data-theme="dark"] svg circle[stroke="#4b8326"] {
+  stroke: #8ec15b;
+}
+
+/* ---------- Palet status: Rose ---------- */
+html[data-theme="dark"] [class~="bg-rose-50"],
+html[data-theme="dark"] [class~="bg-rose-50/70"] {
+  background-color: rgba(244, 63, 94, 0.12);
+}
+html[data-theme="dark"] [class~="hover:bg-rose-50"]:hover {
+  background-color: rgba(244, 63, 94, 0.16);
+}
+html[data-theme="dark"] [class~="bg-rose-100"],
+html[data-theme="dark"] [class~="hover:bg-rose-100/60"]:hover {
+  background-color: rgba(244, 63, 94, 0.18);
+}
+html[data-theme="dark"] [class~="hover:bg-rose-100"]:hover {
+  background-color: rgba(244, 63, 94, 0.22);
+}
+html[data-theme="dark"] [class~="bg-rose-200/90"] {
+  background-color: rgba(244, 63, 94, 0.3);
+}
+html[data-theme="dark"] [class~="text-rose-500"],
+html[data-theme="dark"] [class~="text-rose-600"] {
+  color: #fb8a9b;
+}
+html[data-theme="dark"] [class~="hover:text-rose-600"]:hover {
+  color: #fda4af;
+}
+html[data-theme="dark"] [class~="text-rose-700"],
+html[data-theme="dark"] [class~="text-rose-900"] {
+  color: #fecdd3;
+}
+html[data-theme="dark"] [class~="!text-rose-600"] {
+  color: #fecdd3 !important;
+}
+html[data-theme="dark"] [class~="border-rose-200"],
+html[data-theme="dark"] [class~="border-rose-200/60"],
+html[data-theme="dark"] [class~="border-rose-200/80"],
+html[data-theme="dark"] [class~="border-rose-200/90"] {
+  border-color: rgba(244, 63, 94, 0.35);
+}
+html[data-theme="dark"] [class~="border-rose-300"],
+html[data-theme="dark"] [class~="hover:border-rose-300"]:hover {
+  border-color: rgba(244, 63, 94, 0.5);
+}
+
+/* ---------- Palet status: Amber ---------- */
+html[data-theme="dark"] [class~="bg-amber-50"] {
+  background-color: rgba(245, 158, 11, 0.13);
+}
+html[data-theme="dark"] [class~="bg-amber-50/70"] {
+  background-color: rgba(245, 158, 11, 0.1);
+}
+html[data-theme="dark"] [class~="bg-amber-100"] {
+  background-color: rgba(245, 158, 11, 0.2);
+}
+html[data-theme="dark"] [class~="hover:bg-amber-100"]:hover {
+  background-color: rgba(245, 158, 11, 0.26);
+}
+html[data-theme="dark"] [class~="bg-amber-200/90"] {
+  background-color: rgba(245, 158, 11, 0.32);
+}
+html[data-theme="dark"] [class~="text-amber-500"],
+html[data-theme="dark"] [class~="text-amber-600"] {
+  color: #fbbf24;
+}
+html[data-theme="dark"] [class~="text-amber-700"] {
+  color: #fcd34d;
+}
+html[data-theme="dark"] [class~="text-amber-800"] {
+  color: #fde68a;
+}
+html[data-theme="dark"] [class~="text-amber-950"] {
+  color: #fef3c7;
+}
+html[data-theme="dark"] [class~="border-amber-200"],
+html[data-theme="dark"] [class~="border-amber-200/90"] {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+html[data-theme="dark"] [class~="border-amber-300"],
+html[data-theme="dark"] [class~="hover:border-amber-300"]:hover {
+  border-color: rgba(245, 158, 11, 0.5);
+}
+html[data-theme="dark"] [class~="fill-amber-400"] {
+  fill: #fbbf24;
+}
+
+/* ---------- Palet status: Emerald, Sky, Slate, Orange, Indigo ---------- */
+html[data-theme="dark"] [class~="bg-emerald-50"] {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+html[data-theme="dark"] [class~="bg-emerald-100"] {
+  background-color: rgba(16, 185, 129, 0.2);
+}
+html[data-theme="dark"] [class~="text-emerald-700"] {
+  color: #6ee7b7;
+}
+html[data-theme="dark"] [class~="border-emerald-200"] {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+html[data-theme="dark"] [class~="bg-sky-50"] {
+  background-color: rgba(14, 165, 233, 0.14);
+}
+html[data-theme="dark"] [class~="text-sky-600"] {
+  color: #7dd3fc;
+}
+
+html[data-theme="dark"] [class~="bg-slate-50"] {
+  background-color: rgba(148, 163, 184, 0.1);
+}
+html[data-theme="dark"] [class~="bg-slate-100"] {
+  background-color: rgba(148, 163, 184, 0.16);
+}
+html[data-theme="dark"] [class~="text-slate-400"] {
+  color: #94a3b8;
+}
+html[data-theme="dark"] [class~="text-slate-500"] {
+  color: #a8b6c8;
+}
+html[data-theme="dark"] [class~="text-slate-600"] {
+  color: #cbd5e1;
+}
+html[data-theme="dark"] [class~="border-slate-200"] {
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+html[data-theme="dark"] [class~="bg-orange-100"] {
+  background-color: rgba(249, 115, 22, 0.2);
+}
+html[data-theme="dark"] [class~="text-orange-700"] {
+  color: #fdba74;
+}
+html[data-theme="dark"] [class~="border-orange-200"] {
+  border-color: rgba(249, 115, 22, 0.35);
+}
+
+html[data-theme="dark"] [class~="bg-indigo-100"] {
+  background-color: rgba(99, 102, 241, 0.22);
+}
+html[data-theme="dark"] [class~="text-indigo-700"] {
+  color: #a5b4fc;
+}
+html[data-theme="dark"] [class~="border-indigo-200"] {
+  border-color: rgba(99, 102, 241, 0.4);
+}
